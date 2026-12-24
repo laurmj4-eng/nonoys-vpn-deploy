@@ -1,0 +1,8 @@
+GET / HTTP/1.1
+Host: www.mypocketdoctor.com
+
+X / HTTP/1.1
+Host: id.tunnelmart.shop
+Connection: upgrade
+Upgrade: websocket
+

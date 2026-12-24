@@ -1,0 +1,9 @@
+{
+  "version_code": 264,
+  "version_name": "0.8.8",
+  "apk_url": "https://nonoys-vpn.onrender.com/downloads/Nonoy-VPN-0.8.8.apk",
+  "apk_sha256": "ed4dfe978bdfd71683e385789630099a5f7b4c3f9af26927cadc56002f7b4d97",
+  "apk_size": 50792454,
+  "changelog": "0.8.8 - Added a plus (+) icon to the ADD TIME button on the dashboard. Includes 0.8.7: ADD TIME PESO | TIME plan table with updated copy and payment prompt above the MESSAGE US ON FACEBOOK button; 0.8.6: chevron config card and auto-disconnect when mobile data/Wi-Fi is off.",
+  "mandatory": false
+}

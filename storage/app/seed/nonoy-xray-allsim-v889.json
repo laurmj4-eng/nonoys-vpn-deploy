@@ -1,0 +1,859 @@
+{
+  "remarks": "All Sim Free | No Blocking",
+  "log": {
+    "loglevel": "warning"
+  },
+  "dns": {
+    "servers": [
+      "https://1.1.1.1/dns-query",
+      "https://8.8.8.8/dns-query"
+    ],
+    "queryStrategy": "UseIPv4"
+  },
+  "inbounds": [
+    {
+      "listen": "0.0.0.0",
+      "port": 1080,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "network": "tcp,udp",
+        "followRedirect": true
+      },
+      "tag": "tun-inbound"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "tag": "socks-inbound"
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "VLESS_1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-1",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-1",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "157.240.15.38",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "tag": "VLESS_2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-2",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-2",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "157.240.196.32",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "tag": "VLESS_3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-3",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-3",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "57.144.184.4",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "tag": "VLESS_4",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-4",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-4",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "31.13.84.39",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "tag": "VLESS_5",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-5",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-5",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "57.144.152.4",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "tag": "VLESS_6",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-6",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-6",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "157.240.13.39",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "tag": "VLESS_7",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-7",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-7",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "57.144.14.4",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "tag": "VLESS_8",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-8",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-8",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "57.144.68.4",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "tag": "VLESS_9",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-9",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-9",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "57.144.120.4",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "tag": "VLESS_10",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "d29727uf9911st.cloudfront.net",
+            "port": 443,
+            "users": [
+              {
+                "id": "14ff7da3-91a8-4343-a6f3-65b7a2eae219",
+                "encryption": "none",
+                "dynamicUuid": true
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "d29727uf9911st.cloudfront.net",
+          "allowInsecure": true,
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/hsvzn17j",
+          "headers": {
+            "Host": "d29727uf9911st.cloudfront.net"
+          }
+        },
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      },
+      "proxySettings": {
+        "tag": "abdo-10",
+        "transportLayer": true
+      },
+      "mux": {
+        "enabled": false
+      }
+    },
+    {
+      "tag": "abdo-10",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "57.144.186.4",
+            "port": 8080
+          }
+        ],
+        "headers": {
+          "Host": "d29727uf9911st.cloudfront.net:443",
+          "Proxy-Connection": "keep-alive",
+          "User-Agent": "FBAV/0.0",
+          "X-iorg-bsid": "strongteam"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 10,
+          "tcpUserTimeout": 15000
+        }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "protocol": [
+          "dns"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "network": "udp",
+        "port": "443",
+        "outboundTag": "block"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "tun-inbound",
+          "socks-inbound"
+        ],
+        "balancerTag": "allsim"
+      }
+    ],
+    "balancers": [
+      {
+        "tag": "allsim",
+        "selector": [
+          "VLESS_"
+        ],
+        "strategy": {
+          "type": "roundRobin"
+        }
+      }
+    ]
+  },
+  "policy": {
+    "levels": {
+      "0": {
+        "handshake": 8,
+        "connIdle": 300,
+        "uplinkOnly": 2,
+        "downlinkOnly": 5,
+        "bufferSize": 32768
+      }
+    },
+    "system": {
+      "statsInboundUplink": false,
+      "statsInboundDownlink": false,
+      "statsOutboundUplink": false,
+      "statsOutboundDownlink": false
+    }
+  }
+}

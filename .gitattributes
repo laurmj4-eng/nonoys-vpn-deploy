@@ -1,0 +1,4 @@
+# Seed pack assets are byte-exact (server hashes them and clients verify SHA-256).
+storage/app/seed/** -text
+*.bin binary
+*.ovpn -text
