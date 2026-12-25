@@ -3,6 +3,7 @@
 .env
 .env.*
 node_modules
+public/index.php
 tests
 vpn-evidence
 *.log

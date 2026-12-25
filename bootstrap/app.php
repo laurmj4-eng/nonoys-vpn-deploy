@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Only honor X-Forwarded-* from explicitly configured proxies. Leave
         // TRUSTED_PROXIES empty unless the app runs behind a known reverse
-        // proxy (for example Render); trusting every proxy lets clients spoof
+        // proxy (for example Vercel); trusting every proxy lets clients spoof
         // their IP address.
         $trustedProxies = array_values(array_filter(array_map(
             'trim',

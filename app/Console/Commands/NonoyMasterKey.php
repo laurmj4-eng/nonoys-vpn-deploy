@@ -8,7 +8,7 @@ class NonoyMasterKey extends Command
 {
     protected $signature = 'nonoy:master-key';
 
-    protected $description = 'Print a fresh ADMIN_KEY value for .env / Render';
+    protected $description = 'Print a fresh ADMIN_KEY value for .env / Vercel';
 
     public function handle(): int
     {

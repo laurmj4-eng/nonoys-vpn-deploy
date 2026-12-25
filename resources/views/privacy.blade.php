@@ -22,7 +22,7 @@
 <body>
 <main>
   <h1>Nonoy VPN — Privacy Policy</h1>
-  <div class="sub">Effective: December 23, 2026 · Applies to the Nonoy VPN Android app (package <code>de.blinkt.openvpn</code>) and its update/access server at nonoys-vpn.onrender.com</div>
+  <div class="sub">Effective: December 25, 2026 · Applies to the Nonoy VPN Android app (package <code>de.blinkt.openvpn</code>) and its update/access server at nonoys-vpn-update.vercel.app</div>
 
   <div class="box">
     <strong>Short version:</strong> we run an update/access server for the app. It stores the device and
@@ -41,7 +41,7 @@
     <li>connection status heartbeats (<code>connected</code> / <code>disconnected</code>) and session timing;</li>
     <li>access-time balance and history: grants, extensions, consumption, expiry, and admin actions.</li>
   </ul>
-  <p>These records are kept on the developer's hosting provider (Render) for as long as the app is in
+  <p>These records are kept on the developer's hosting provider (Vercel) for as long as the app is in
     use, and are used only to run the app's access-time and update functions.</p>
 
   <h2>2. Payments / loading</h2>
@@ -75,7 +75,8 @@
   </ul>
 
   <h2>7. Sharing and retention</h2>
-  <p>The developer's server stores the records in §1 on Render's infrastructure. Data is not sold.
+  <p>The developer's server stores the records in §1 on Vercel's infrastructure (its Postgres database
+    runs on Neon). Data is not sold.
     Records can be deleted on request; the app also sends no data while it is not running and has no active
     connection.</p>
 
@@ -89,7 +90,7 @@
   <p>For privacy requests (including deletion of a device record), contact the developer using the
     contact e-mail shown on the app's store listing or via the operator's Facebook Messenger.</p>
 
-  <footer>Nonoy VPN — Privacy Policy · https://nonoys-vpn.onrender.com/privacy</footer>
+  <footer>Nonoy VPN — Privacy Policy · https://nonoys-vpn-update.vercel.app/privacy</footer>
 </main>
 </body>
 </html>

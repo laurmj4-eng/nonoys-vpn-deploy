@@ -8,7 +8,7 @@ $privatePath = storage_path('app/keys/manifest_private.pem');
 $publicPath = storage_path('app/keys/manifest_public.pem');
 
 return [
-    // Single admin key (key-only login). Set ADMIN_KEY in .env / Render env.
+    // Single admin key (key-only login). Set ADMIN_KEY in .env / Vercel env.
     'admin_key' => (string) env('ADMIN_KEY', ''),
 
     // Session lease granted on a connected heartbeat; admin can extend it.
