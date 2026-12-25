@@ -1,9 +1,9 @@
 {
-  "version_code": 267,
-  "version_name": "0.9.1",
-  "apk_url": "https://nonoys-vpn-update.vercel.app/downloads/Nonoy-VPN-0.9.1.apk",
-  "apk_sha256": "98b65a193334744a517a06d131d32103b110b2bae5adf61e7f8a59b92f2aafaa",
+  "version_code": 268,
+  "version_name": "0.9.2",
+  "apk_url": "https://nonoys-vpn-update.vercel.app/downloads/Nonoy-VPN-0.9.2.apk",
+  "apk_sha256": "cf461e05e334e430dcf72140aaba36b4dc0424ed42b65f905f70fc1be18695ce",
   "apk_size": 50792454,
-  "changelog": "0.9.1 - The IMPORTANT REMINDER popup text (title + body) can now be edited from the admin website (Settings → SIM reminder), and the \"Don't show this reminder again\" checkbox is back so you can stop the popup on every app open. If the admin changes the reminder text, it shows once more to everyone. Includes 0.9.0: reminder shows on app open; update server https://nonoys-vpn-update.vercel.app; One Shield v8.90 configs embedded.",
+  "changelog": "0.9.2 - Fix: the IMPORTANT REMINDER popup now shows again after updating (the old Don't show again setting from older versions is reset once, and the checkbox is offered again). Editing the reminder text in the admin website also re-shows the popup to everyone until they tick Don't show this reminder again. Includes 0.9.1: editable reminder title/text from admin Settings; 0.9.0: reminder on app open, update server https://nonoys-vpn-update.vercel.app, One Shield v8.90 configs embedded.",
   "mandatory": false
 }

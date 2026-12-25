@@ -90,7 +90,7 @@
                         <div class="field-error">{{ $message }}</div>
                     @enderror
                     <div class="field-hint">
-                        The <strong>IMPORTANT REMINDER</strong> popup shown when the app opens. It shows on every app open until the user ticks <strong>Don't show this reminder again</strong> and taps I UNDERSTAND. Blank lines separate paragraphs. The app picks up changes on its next update check and shows the reminder once more when the text changes.
+                        The <strong>IMPORTANT REMINDER</strong> popup shown when the app opens. It shows on every app open until the user ticks <strong>Don't show this reminder again</strong> and taps I UNDERSTAND. Blank lines separate paragraphs. The app picks up changes on its next update check and shows the reminder again when the text changes (until each user ticks the opt-out again).
                     </div>
                 </div>
 
@@ -143,7 +143,7 @@
                         • Re-registering the same device does not reset or add free days.<br>
                         • You can still add time manually with the +7 / +15 / +30 / +60 day buttons on the dashboard.<br>
                         • Changing the Facebook link or ADD TIME plans updates the app on its next register/heartbeat/update check (no reinstall needed).<br>
-                        • Changing the SIM reminder title/text updates the app on its next update check (no reinstall needed); a changed reminder is shown once more even to users who previously ticked Don't show this reminder again.
+                        • Changing the SIM reminder title/text updates the app on its next update check (no reinstall needed); a changed reminder is shown again even to users who previously ticked Don't show this reminder again.
                     </div>
                 </div>
             </div>
