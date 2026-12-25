@@ -1,9 +1,9 @@
 {
-  "version_code": 264,
-  "version_name": "0.8.8",
-  "apk_url": "https://nonoys-vpn-update.vercel.app/downloads/Nonoy-VPN-0.8.8.apk",
-  "apk_sha256": "ed4dfe978bdfd71683e385789630099a5f7b4c3f9af26927cadc56002f7b4d97",
-  "apk_size": 50792454,
-  "changelog": "0.8.8 - Added a plus (+) icon to the ADD TIME button on the dashboard. Includes 0.8.7: ADD TIME PESO | TIME plan table with updated copy and payment prompt above the MESSAGE US ON FACEBOOK button; 0.8.6: chevron config card and auto-disconnect when mobile data/Wi-Fi is off.",
+  "version_code": 265,
+  "version_name": "0.8.9",
+  "apk_url": "https://nonoys-vpn-update.vercel.app/downloads/Nonoy-VPN-0.8.9.apk",
+  "apk_sha256": "101ccd4aacc226c27bafdf377a671904225eb0b7406faa2e3df0f6b5d681e73c",
+  "apk_size": 50788358,
+  "changelog": "0.8.9 - Update server moved to https://nonoys-vpn-update.vercel.app and One Shield v8.90 configs embedded. Includes 0.8.8: plus (+) icon added to the ADD TIME button; 0.8.7 ADD TIME PESO | TIME plan table and payment prompt; 0.8.6 chevron config card and auto-disconnect when mobile data/Wi-Fi is off.",
   "mandatory": false
 }
