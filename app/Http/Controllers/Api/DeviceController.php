@@ -80,6 +80,7 @@ class DeviceController extends Controller
             'logs_unlocked' => (bool) $device->logs_unlocked,
             'profile_url' => Setting::facebookProfileUrl(),
             'add_time_plans' => Setting::addTimePlans(),
+            'sim_reminder' => Setting::simReminder(),
             'device' => [
                 'device_id' => $device->device_id,
                 'device_name' => $device->device_name,
@@ -197,6 +198,7 @@ class DeviceController extends Controller
             'logs_unlocked' => (bool) $device->logs_unlocked,
             'profile_url' => Setting::facebookProfileUrl(),
             'add_time_plans' => Setting::addTimePlans(),
+            'sim_reminder' => Setting::simReminder(),
             'access' => $this->accessPayload($device),
             'time_left_seconds' => $device->timeLeftSeconds(),
             'session_started_at' => optional($device->session_started_at)->toIso8601String(),

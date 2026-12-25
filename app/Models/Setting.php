@@ -12,7 +12,15 @@ class Setting extends Model
 
     public const KEY_ADD_TIME_PLANS = 'add_time_plans';
 
+    public const KEY_SIM_REMINDER_TITLE = 'sim_reminder_title';
+
+    public const KEY_SIM_REMINDER_TEXT = 'sim_reminder_text';
+
     public const DEFAULT_FACEBOOK_PROFILE_URL = 'https://www.facebook.com/profile.php?id=61591163795703';
+
+    public const DEFAULT_SIM_REMINDER_TITLE = 'IMPORTANT REMINDER';
+
+    public const DEFAULT_SIM_REMINDER_TEXT = "Use a SIM card that is NOT linked to GCash, Maya, or any bank account.\n\nSome configs have SIM blocking. If SIM blocking happens, you cannot use mobile data, but you can still receive SMS and calls.\n\nTip: Use a separate SIM for Nonoy VPN so your main number and e-wallet stay safe.\n\nFull walkthrough: tap GUIDE on the home screen (or menu \u{22EE} \u{2192} User guide).";
 
     /** @var array<int, array{price:int, days:int, popular:bool}> */
     public const DEFAULT_ADD_TIME_PLANS = [
@@ -82,6 +90,37 @@ class Setting extends Model
         $normalized = self::normalizeAddTimePlans($decoded);
 
         return $normalized ?? self::DEFAULT_ADD_TIME_PLANS;
+    }
+
+    /**
+     * SIM safety reminder modal shown by the app on open (title + body).
+     * Admin-editable from Settings; the short "version" hash lets the app
+     * re-show the reminder once when the admin changes the text.
+     *
+     * @return array{title:string, text:string, version:string}
+     */
+    public static function simReminder(): array
+    {
+        $title = trim((string) static::query()
+            ->where('key', self::KEY_SIM_REMINDER_TITLE)
+            ->value('value'));
+        if ($title === '') {
+            $title = self::DEFAULT_SIM_REMINDER_TITLE;
+        }
+
+        $text = (string) static::query()
+            ->where('key', self::KEY_SIM_REMINDER_TEXT)
+            ->value('value');
+        $text = trim(str_replace(["\r\n", "\r"], "\n", $text));
+        if ($text === '') {
+            $text = self::DEFAULT_SIM_REMINDER_TEXT;
+        }
+
+        return [
+            'title' => $title,
+            'text' => $text,
+            'version' => substr(hash('sha256', $title."\n".$text), 0, 16),
+        ];
     }
 
     /**

@@ -17,7 +17,7 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Settings</h1>
-            <p class="page-sub">Control what a brand-new installation gets the first time it registers, the Facebook page link the app opens for the FACEBOOK PAGE support button and ADD TIME, and the load plans shown in the app. Free-day and plan changes apply to new device responses after save; existing device balances are not reset.</p>
+            <p class="page-sub">Control what a brand-new installation gets the first time it registers, the Facebook page link the app opens for the FACEBOOK PAGE support button and ADD TIME, the load plans shown in the app, and the SIM reminder popup text. Free-day and plan changes apply to new device responses after save; existing device balances are not reset.</p>
         </div>
         <span class="chip">{{ $dayLabel }} free for new users</span>
     </div>
@@ -75,6 +75,26 @@
                 </div>
 
                 <div class="field" style="grid-column: 1 / -1;">
+                    <label for="sim_reminder_title">SIM reminder title (shown in app)</label>
+                    <input id="sim_reminder_title" name="sim_reminder_title" type="text" required
+                           value="{{ old('sim_reminder_title', $simReminder['title']) }}"
+                           maxlength="80" autocomplete="off">
+                    @error('sim_reminder_title')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
+
+                    <label for="sim_reminder_text" style="margin-top:12px;">SIM reminder text (shown in app)</label>
+                    <textarea id="sim_reminder_text" name="sim_reminder_text" rows="8" required
+                              maxlength="2000" class="mono">{{ old('sim_reminder_text', $simReminder['text']) }}</textarea>
+                    @error('sim_reminder_text')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
+                    <div class="field-hint">
+                        The <strong>IMPORTANT REMINDER</strong> popup shown when the app opens. It shows on every app open until the user ticks <strong>Don't show this reminder again</strong> and taps I UNDERSTAND. Blank lines separate paragraphs. The app picks up changes on its next update check and shows the reminder once more when the text changes.
+                    </div>
+                </div>
+
+                <div class="field" style="grid-column: 1 / -1;">
                     <label>ADD TIME plans (shown in app)</label>
                     <div class="field-hint" style="margin-bottom:10px;">Set the price and days for each load plan. The app reads these plans from the server on register, heartbeat, and update check. Keep 1 to 8 plans.</div>
                     @error('plans')
@@ -122,7 +142,8 @@
                         • Only brand-new device IDs receive free days once.<br>
                         • Re-registering the same device does not reset or add free days.<br>
                         • You can still add time manually with the +7 / +15 / +30 / +60 day buttons on the dashboard.<br>
-                        • Changing the Facebook link or ADD TIME plans updates the app on its next register/heartbeat/update check (no reinstall needed).
+                        • Changing the Facebook link or ADD TIME plans updates the app on its next register/heartbeat/update check (no reinstall needed).<br>
+                        • Changing the SIM reminder title/text updates the app on its next update check (no reinstall needed); a changed reminder is shown once more even to users who previously ticked Don't show this reminder again.
                     </div>
                 </div>
             </div>

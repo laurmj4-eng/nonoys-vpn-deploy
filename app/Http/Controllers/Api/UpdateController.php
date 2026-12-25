@@ -82,6 +82,7 @@ class UpdateController extends Controller
             'pack_update_available' => $allowed && $activePack ? $activePack->pack_version !== $pack : false,
             'profile_url' => Setting::facebookProfileUrl(),
             'add_time_plans' => Setting::addTimePlans(),
+            'sim_reminder' => Setting::simReminder(),
         ];
 
         $canonical = $signer->canonical($data);

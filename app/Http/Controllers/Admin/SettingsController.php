@@ -21,13 +21,15 @@ class SettingsController extends Controller
             ? 'Saved in admin settings'
             : 'Default operator profile';
         $addTimePlans = Setting::addTimePlans();
+        $simReminder = Setting::simReminder();
 
         return view('admin.settings', compact(
             'defaultAccessDays',
             'source',
             'facebookProfileUrl',
             'facebookSource',
-            'addTimePlans'
+            'addTimePlans',
+            'simReminder'
         ));
     }
 
@@ -50,6 +52,8 @@ class SettingsController extends Controller
             'plans.*.price' => ['required', 'integer', 'min:1', 'max:100000'],
             'plans.*.days' => ['required', 'integer', 'min:1', 'max:3650'],
             'plans.*.popular' => ['nullable', 'boolean'],
+            'sim_reminder_title' => ['sometimes', 'required', 'string', 'max:80'],
+            'sim_reminder_text' => ['sometimes', 'required', 'string', 'max:2000'],
         ]);
 
         $days = (int) $data['default_access_days'];
@@ -86,6 +90,17 @@ class SettingsController extends Controller
             Setting::put(Setting::KEY_ADD_TIME_PLANS, json_encode($normalizedPlans, JSON_UNESCAPED_SLASHES));
         }
 
+        $reminderSaved = false;
+        if (array_key_exists('sim_reminder_title', $data)) {
+            Setting::put(Setting::KEY_SIM_REMINDER_TITLE, trim($data['sim_reminder_title']));
+            $reminderSaved = true;
+        }
+        if (array_key_exists('sim_reminder_text', $data)) {
+            $text = trim(str_replace(["\r\n", "\r"], "\n", $data['sim_reminder_text']));
+            Setting::put(Setting::KEY_SIM_REMINDER_TEXT, $text);
+            $reminderSaved = true;
+        }
+
         $message = $days > 0
             ? 'Free days for new users saved: '.$days.' day(s) on first registration.'
             : 'Free days for new users saved: 0 (new devices get no free time until you add days).';
@@ -94,6 +109,9 @@ class SettingsController extends Controller
         }
         if ($plansSaved) {
             $message .= ' ADD TIME plans saved.';
+        }
+        if ($reminderSaved) {
+            $message .= ' SIM reminder text saved.';
         }
 
         return redirect()->route('admin.settings')->with('status', $message);

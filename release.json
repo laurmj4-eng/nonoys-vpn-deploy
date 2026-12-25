@@ -1,9 +1,9 @@
 {
-  "version_code": 266,
-  "version_name": "0.9.0",
-  "apk_url": "https://nonoys-vpn-update.vercel.app/downloads/Nonoy-VPN-0.9.0.apk",
-  "apk_sha256": "743cf2fd7539ac1fdcbe0ed107c47e0462dc0183277bd5688ac79791fa87130f",
-  "apk_size": 50788358,
-  "changelog": "0.9.0 - SIM safety reminder now shows on every app open (foreground entry) and can no longer be permanently dismissed. Includes 0.8.9: update server moved to https://nonoys-vpn-update.vercel.app and One Shield v8.90 configs embedded.",
+  "version_code": 267,
+  "version_name": "0.9.1",
+  "apk_url": "https://nonoys-vpn-update.vercel.app/downloads/Nonoy-VPN-0.9.1.apk",
+  "apk_sha256": "98b65a193334744a517a06d131d32103b110b2bae5adf61e7f8a59b92f2aafaa",
+  "apk_size": 50792454,
+  "changelog": "0.9.1 - The IMPORTANT REMINDER popup text (title + body) can now be edited from the admin website (Settings → SIM reminder), and the \"Don't show this reminder again\" checkbox is back so you can stop the popup on every app open. If the admin changes the reminder text, it shows once more to everyone. Includes 0.9.0: reminder shows on app open; update server https://nonoys-vpn-update.vercel.app; One Shield v8.90 configs embedded.",
   "mandatory": false
 }
