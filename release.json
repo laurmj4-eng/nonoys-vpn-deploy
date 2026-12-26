@@ -1,9 +1,9 @@
 {
-  "version_code": 270,
-  "version_name": "0.9.4",
-  "apk_url": "https://nonoys-vpn-update.vercel.app/downloads/Nonoy-VPN-0.9.4.apk",
-  "apk_sha256": "f667d2ff156f88ae9b1738fa8edb5a2a84d556bf1506f811e1e275a33e66c429",
+  "version_code": 271,
+  "version_name": "0.9.5",
+  "apk_url": "https://nonoys-vpn-update.vercel.app/downloads/Nonoy-VPN-0.9.5.apk",
+  "apk_sha256": "ff9c0575539dc3065bcc3674f4550bb553b4791632de48e8e566b37f496681fe",
   "apk_size": 50792534,
-  "changelog": "0.9.4 - One Shield v8.95 config refresh: embedded One Shield bundle updated to v8.95 (35 Servers, 724 Networks, 118 configs; 45 changed, 4 new, 2 retired; CloudFront pinned to d29727uf9911st.cloudfront.net dynamicUuid 14ff7da3-91a8-4343-a6f3-65b7a2eae219 path /hsvzn17j). All Sim Free 1-10 pack now config 1.11 and PH All Network Noload add-on config 2.2 (composed Xray configs byte-identical to v8.90; refreshed bundle metadata reaches installed apps on next update check). Includes 0.9.3: MobiVPN server row \"MobiVPN · JuanScript\" (OpenVPN TCP 140.245.114.217:1194, direct, injector off) in SELECT SERVER backed by the JuanScript ec256 template asset; credentials still need to be filled (AUTH_FAILED until then).",
+  "changelog": "0.9.5 - Fix: both configs (All Sim Free 1-10 and PH All Network Noload) no longer disconnect on slow handshakes or a brief data drop. Xray health probe now allows 12s per probe (the abdo->CloudFront->VLESS handshake takes 2-7s) and reconnects after 2 consecutive misses instead of 3 x 4s timeouts; when mobile data or Wi-Fi drops the app waits up to 2 minutes for the network and reconnects instead of stopping in terminal No network; DNS selftest timeout 5s -> 8s. Config packs unchanged from 0.9.4 (allsim v10 config 1.11, allnetwork v1 config 2.2, One Shield v8.95).",
   "mandatory": false
 }
