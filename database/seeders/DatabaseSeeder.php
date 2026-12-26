@@ -244,7 +244,7 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
 
-            // PH All Network Noload - Xray (One Shield v8.90 Networks[10]):
+            // PH All Network Noload - Xray (One Shield v8.95 Networks[10]):
             // refreshed CloudFront endpoint d29727uf9911st.cloudfront.net:443,
             // base UUID 14ff7da3-91a8-4343-a6f3-65b7a2eae219 dynamicUuid=true,
             // abdo HTTP proxy pinned to 163.70.130.39:8080.
@@ -253,17 +253,17 @@ class DatabaseSeeder extends Seeder
             // the app never deletes old extra packs and lists them sorted by
             // pack_version, so a device that cached/selected v1 still holds
             // the dead d33x2x6emdifaa CloudFront config. Keeping v1 in
-            // extra_packs with the new sha256 makes extraPackMatches() fail
-            // and applyRemoteExtraPack() overwrite the stale local copy on
+            // extra_packs with the refreshed metadata makes extraPackMatches()
+            // fail and applyRemoteExtraPack() overwrite the stale local copy on
             // the next update check without changing the saved selection.
-            $xrayAllNetPath = storage_path('app/seed/nonoy-xray-allnetwork-v890.json');
+            $xrayAllNetPath = storage_path('app/seed/nonoy-xray-allnetwork-v895.json');
             $xrayAllNet = is_file($xrayAllNetPath) ? (string) file_get_contents($xrayAllNetPath) : '';
             $packAllNet = 'allnetwork-xray-20261223-v1';
             if (trim($xrayAllNet) !== '' && ! ConfigPack::where('pack_version', $packAllNet)->exists()) {
                 ConfigPack::create([
                     'pack_version' => $packAllNet,
                     'label' => 'PH All Network Noload - Xray',
-                    'config_version' => '2.1',
+                    'config_version' => '2.2',
                     'country_code' => 'PH',
                     'country_name' => 'Philippines',
                     'template' => $template,
@@ -273,7 +273,7 @@ class DatabaseSeeder extends Seeder
                     'payload_sha256' => hash('sha256', $payload),
                     'xray_config' => $xrayAllNet,
                     'xray_sha256' => hash('sha256', $xrayAllNet),
-                    'notes' => 'PH All Network Noload - Xray (One Shield v8.90 Networks[10]): VLESS WS+TLS d29727uf9911st.cloudfront.net:443, path /hsvzn17j, base UUID 14ff7da3-91a8-4343-a6f3-65b7a2eae219 with dynamicUuid=true, abdo HTTP proxy pinned to 163.70.130.39:8080 with Host d29727uf9911st.cloudfront.net:443. Served under the 2026-12-23 v1 pack_version so devices holding the stale cached v1 copy (dead d33x2x6emdifaa CloudFront host) overwrite it on the next update check; the v8.90 composed config is byte-identical to v8.89 (sha256 f0a29ae4...). Carrier zero-rating/no-load activation requires device test.',
+                    'notes' => 'PH All Network Noload - Xray (One Shield v8.95 Networks[10]): VLESS WS+TLS d29727uf9911st.cloudfront.net:443, path /hsvzn17j, base UUID 14ff7da3-91a8-4343-a6f3-65b7a2eae219 with dynamicUuid=true, abdo HTTP proxy pinned to 163.70.130.39:8080 with Host d29727uf9911st.cloudfront.net:443. Served under the 2026-12-23 v1 pack_version so devices holding the stale cached v1 copy overwrite it on the next update check; the v8.95 composed config is byte-identical to the v8.90 copy (sha256 f0a29ae4...), cv bumped to 2.2 so the refreshed bundle metadata reaches clients. Carrier zero-rating/no-load activation requires device test.',
                     'is_active' => false,
                     'is_extra' => true,
                     'published_at' => now(),
@@ -343,6 +343,39 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
 
+            // All Sim Free 1-10 v10: One Shield v8.95 refresh. The CloudFront
+            // endpoint, dynamic UUID base, ws path and abdo pins are unchanged
+            // from v9 (the v8.95 All Sim 1-10 composition is byte-identical);
+            // the v8.95 pack (35 Servers, 724 Networks) adds GOOGLE CLOUD
+            // Server 2, V2ray DNS Server 5 and XRAY CFR Server 1-6, moves the
+            // GOOGLE CLOUD pool to gcpapp-277051097001.europe-west1.run.app
+            // used by the 118-config bundle (45 changed, 4 new, 2 retired).
+            // Only created once; migration 2026_12_26_000027 publishes it on
+            // existing deployments where the v9 row exists.
+            $xrayV10Path = storage_path('app/seed/nonoy-xray-allsim-v895.json');
+            $xrayV10 = is_file($xrayV10Path) ? (string) file_get_contents($xrayV10Path) : '';
+            $packV10 = 'allsim-xray-1-10-20261226-v10';
+            if (trim($xrayV10) !== '' && ! ConfigPack::where('pack_version', $packV10)->exists()) {
+                ConfigPack::query()->update(['is_active' => false]);
+                ConfigPack::create([
+                    'pack_version' => $packV10,
+                    'label' => 'All Sim Free | No Blocking - Xray 1-10',
+                    'config_version' => '1.11',
+                    'country_code' => 'PH',
+                    'country_name' => 'Philippines',
+                    'template' => $template,
+                    'payload_b64' => base64_encode($payload),
+                    'token_scheme' => 'a0(false) AES-GCM',
+                    'template_sha256' => hash('sha256', $template),
+                    'payload_sha256' => hash('sha256', $payload),
+                    'xray_config' => $xrayV10,
+                    'xray_sha256' => hash('sha256', $xrayV10),
+                    'notes' => 'Config 1.11 version — One Shield v8.95 refresh: All Sim 1-10 composed bundle is byte-identical to v8.90 (effective CloudFront host d29727uf9911st.cloudfront.net:443, VLESS base UUID 14ff7da3-91a8-4343-a6f3-65b7a2eae219 with dynamicUuid=true (the fork libgojni derives the hourly UUID; raw probe accepts h-1..h+1), ws path /hsvzn17j, abdo HTTP chain carrying Host d29727uf9911st.cloudfront.net:443 with per-network Facebook edge IPs pinned, roundRobin balancer over 10 VLESS pairs, DoH 1.1.1.1 + 8.8.8.8, DNS direct, UDP/443 block; xray_sha256 4b54f7d5...). The v8.95 pack (35 Servers, 724 Networks) adds GOOGLE CLOUD Server 2 (gcp1-277051097001.europe-west1.run.app), V2ray DNS Server 5 (us.strongteam.co) and XRAY CFR Server 1-6 across d33x2x6emdifaa / d1bretdsqzb5vn / d29727uf9911st, moves the GOOGLE CLOUD pool to gcpapp-277051097001.europe-west1.run.app and refreshes the 118-config One Shield bundle (45 changed, 4 new, 2 retired). Carrier zero-rating/no-load activation requires device test.',
+                    'is_active' => true,
+                    'published_at' => now(),
+                ]);
+            }
+
             // PH All Network Noload v2 row is kept as a retired non-extra
             // audit row (the app's update manifest serves the refreshed config
             // under the v1 pack_version above so stale v1 copies overwrite).
@@ -391,6 +424,33 @@ class DatabaseSeeder extends Seeder
                     'xray_config' => $xrayAllNetV3,
                     'xray_sha256' => hash('sha256', $xrayAllNetV3),
                     'notes' => 'PH All Network Noload - Xray v3 (One Shield v8.90 Networks[10]): retained audit row; extra_packs serves the same config under allnetwork-xray-20261223-v1.',
+                    'is_active' => false,
+                    'is_extra' => false,
+                    'published_at' => now(),
+                ]);
+            }
+
+            // PH All Network Noload v4 row is kept as a retired non-extra
+            // audit row; extra_packs serves the refreshed v8.95 config under
+            // the v1 pack_version above.
+            $xrayAllNetV4Path = storage_path('app/seed/nonoy-xray-allnetwork-v895.json');
+            $xrayAllNetV4 = is_file($xrayAllNetV4Path) ? (string) file_get_contents($xrayAllNetV4Path) : '';
+            $packAllNetV4 = 'allnetwork-xray-20261226-v4';
+            if (trim($xrayAllNetV4) !== '' && ! ConfigPack::where('pack_version', $packAllNetV4)->exists()) {
+                ConfigPack::create([
+                    'pack_version' => $packAllNetV4,
+                    'label' => 'PH All Network Noload - Xray',
+                    'config_version' => '2.2',
+                    'country_code' => 'PH',
+                    'country_name' => 'Philippines',
+                    'template' => $template,
+                    'payload_b64' => base64_encode($payload),
+                    'token_scheme' => 'a0(false) AES-GCM',
+                    'template_sha256' => hash('sha256', $template),
+                    'payload_sha256' => hash('sha256', $payload),
+                    'xray_config' => $xrayAllNetV4,
+                    'xray_sha256' => hash('sha256', $xrayAllNetV4),
+                    'notes' => 'PH All Network Noload - Xray v4 (One Shield v8.95 Networks[10]): retained audit row; extra_packs serves the same config under allnetwork-xray-20261223-v1.',
                     'is_active' => false,
                     'is_extra' => false,
                     'published_at' => now(),

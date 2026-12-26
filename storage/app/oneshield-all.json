@@ -1,10 +1,10 @@
 {
- "pack": "oneshield-v8.90",
+ "pack": "oneshield-v8.95",
  "source": "POST https://strongteam.co/api/oneshieldtunnelnew/ hash=xsandokUpdatexx",
- "generated": "2026-12-25",
- "servers": 28,
- "networks": 715,
- "count": 116,
+ "generated": "2026-12-26",
+ "servers": 35,
+ "networks": 724,
+ "count": 118,
  "configs": [
   {
    "id": "os886-001",
@@ -1657,13 +1657,187 @@
    }
   },
   {
-   "id": "os886-012",
-   "name": "🇵🇭 Smart Tnt Sun Noload New — Xray CF",
+   "id": "os895-012",
+   "name": "🇵🇭 Smart Tnt Sun Noload New — Xray CF 1",
    "sub": "selected areas | use extra sim | high speed",
    "country_code": "PH",
-   "remarks": "🇵🇭 Smart Tnt Sun Noload New — Xray CF",
+   "remarks": "🇵🇭 Smart Tnt Sun Noload New — Xray CF 1",
    "xray": {
-    "remarks": "🇵🇭 Smart Tnt Sun Noload New — Xray CF",
+    "remarks": "🇵🇭 Smart Tnt Sun Noload New — Xray CF 1",
+    "log": {
+     "loglevel": "warning"
+    },
+    "dns": {
+     "servers": [
+      "https://1.1.1.1/dns-query",
+      "https://dns.google/dns-query"
+     ]
+    },
+    "inbounds": [
+     {
+      "listen": "0.0.0.0",
+      "port": 1080,
+      "protocol": "dokodemo-door",
+      "settings": {
+       "network": "tcp,udp",
+       "followRedirect": true
+      },
+      "tag": "tun-inbound"
+     },
+     {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+       "auth": "noauth",
+       "udp": true
+      },
+      "tag": "socks-inbound"
+     }
+    ],
+    "outbounds": [
+     {
+      "tag": "VLESS_Main",
+      "protocol": "vless",
+      "settings": {
+       "vnext": [
+        {
+         "address": "sg.strongteam.co",
+         "port": 443,
+         "users": [
+          {
+           "id": "1aa10d40-1829-4a4b-ba90-bf53997d9938",
+           "encryption": "none"
+          }
+         ]
+        }
+       ]
+      },
+      "streamSettings": {
+       "network": "ws",
+       "security": "tls",
+       "tlsSettings": {
+        "serverName": "sg.strongteam.co",
+        "allowInsecure": false,
+        "fingerprint": "chrome"
+       },
+       "wsSettings": {
+        "path": "/hsvzn17j",
+        "headers": {
+         "Host": "sg.strongteam.co"
+        }
+       }
+      },
+      "mux": {
+       "enabled": false
+      }
+     },
+     {
+      "tag": "direct",
+      "protocol": "freedom"
+     },
+     {
+      "tag": "block",
+      "protocol": "blackhole"
+     }
+    ]
+   }
+  },
+  {
+   "id": "os895-013",
+   "name": "🇵🇭 Smart Tnt Sun Noload New — Xray CF 2",
+   "sub": "selected areas | use extra sim | high speed",
+   "country_code": "PH",
+   "remarks": "🇵🇭 Smart Tnt Sun Noload New — Xray CF 2",
+   "xray": {
+    "remarks": "🇵🇭 Smart Tnt Sun Noload New — Xray CF 2",
+    "log": {
+     "loglevel": "warning"
+    },
+    "dns": {
+     "servers": [
+      "https://1.1.1.1/dns-query",
+      "https://dns.google/dns-query"
+     ]
+    },
+    "inbounds": [
+     {
+      "listen": "0.0.0.0",
+      "port": 1080,
+      "protocol": "dokodemo-door",
+      "settings": {
+       "network": "tcp,udp",
+       "followRedirect": true
+      },
+      "tag": "tun-inbound"
+     },
+     {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+       "auth": "noauth",
+       "udp": true
+      },
+      "tag": "socks-inbound"
+     }
+    ],
+    "outbounds": [
+     {
+      "tag": "VLESS_Main",
+      "protocol": "vless",
+      "settings": {
+       "vnext": [
+        {
+         "address": "sg.strongteam.co",
+         "port": 443,
+         "users": [
+          {
+           "id": "1aa10d40-1829-4a4b-ba90-bf53997d9938",
+           "encryption": "none"
+          }
+         ]
+        }
+       ]
+      },
+      "streamSettings": {
+       "network": "ws",
+       "security": "tls",
+       "tlsSettings": {
+        "serverName": "sg.strongteam.co",
+        "allowInsecure": false,
+        "fingerprint": "chrome"
+       },
+       "wsSettings": {
+        "path": "/hsvzn17j",
+        "headers": {
+         "Host": "sg.strongteam.co"
+        }
+       }
+      },
+      "mux": {
+       "enabled": false
+      }
+     },
+     {
+      "tag": "direct",
+      "protocol": "freedom"
+     },
+     {
+      "tag": "block",
+      "protocol": "blackhole"
+     }
+    ]
+   }
+  },
+  {
+   "id": "os895-014",
+   "name": "🇵🇭 Smart Tnt Sun Noload New — Xray CF 3",
+   "sub": "selected areas | use extra sim | high speed",
+   "country_code": "PH",
+   "remarks": "🇵🇭 Smart Tnt Sun Noload New — Xray CF 3",
+   "xray": {
+    "remarks": "🇵🇭 Smart Tnt Sun Noload New — Xray CF 3",
     "log": {
      "loglevel": "warning"
     },
@@ -2042,7 +2216,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2057,14 +2231,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2129,7 +2303,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2144,14 +2318,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2216,7 +2390,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2231,14 +2405,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2303,7 +2477,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2318,14 +2492,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2390,7 +2564,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2405,14 +2579,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2477,7 +2651,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2492,14 +2666,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2564,7 +2738,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2579,14 +2753,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2651,7 +2825,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2666,14 +2840,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2738,7 +2912,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2753,14 +2927,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2825,7 +2999,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2840,14 +3014,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2912,7 +3086,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -2927,14 +3101,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -2999,7 +3173,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -3014,14 +3188,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -3086,7 +3260,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -3101,14 +3275,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -3173,7 +3347,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -3188,14 +3362,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -4652,7 +4826,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -4667,14 +4841,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -4739,7 +4913,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -4754,14 +4928,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -4913,7 +5087,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -4928,14 +5102,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -5000,7 +5174,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -5015,14 +5189,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -5087,7 +5261,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -5102,14 +5276,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -5174,7 +5348,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -5189,14 +5363,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -5261,7 +5435,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -5276,14 +5450,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -5561,157 +5735,6 @@
       "protocol": "blackhole"
      }
     ]
-   }
-  },
-  {
-   "id": "os886-056",
-   "name": "🇮🇳 All Sim Unlimited Free 💯",
-   "sub": "Working but slow",
-   "country_code": "IN",
-   "remarks": "🇮🇳 All Sim Unlimited Free 💯",
-   "xray": {
-    "remarks": "🇮🇳 All Sim Unlimited Free 💯",
-    "log": {
-     "loglevel": "warning"
-    },
-    "dns": {
-     "servers": [
-      "https://1.1.1.1/dns-query",
-      "https://dns.google/dns-query"
-     ]
-    },
-    "inbounds": [
-     {
-      "listen": "0.0.0.0",
-      "port": 1080,
-      "protocol": "dokodemo-door",
-      "settings": {
-       "network": "tcp,udp",
-       "followRedirect": true
-      },
-      "tag": "tun-inbound"
-     },
-     {
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-       "auth": "noauth",
-       "udp": true
-      },
-      "tag": "socks-inbound"
-     }
-    ],
-    "outbounds": [
-     {
-      "tag": "VLESS_Main",
-      "protocol": "vless",
-      "settings": {
-       "vnext": [
-        {
-         "address": "api.blogblog.com",
-         "port": 443,
-         "users": [
-          {
-           "id": "d6823c61-c41f-43b9-aed1-73a50128b0d4",
-           "dynamicUuid": true,
-           "encryption": "none"
-          }
-         ]
-        }
-       ]
-      },
-      "streamSettings": {
-       "network": "ws",
-       "security": "tls",
-       "tlsSettings": {
-        "serverName": "api.blogblog.com",
-        "allowInsecure": true,
-        "fingerprint": "chrome",
-        "alpn": [
-         "http/1.1"
-        ]
-       },
-       "wsSettings": {
-        "path": "/hsvzn17j",
-        "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
-        }
-       }
-      },
-      "proxySettings": {
-       "tag": "abdo",
-       "transportLayer": true
-      },
-      "mux": {
-       "enabled": false
-      }
-     },
-     {
-      "tag": "abdo",
-      "protocol": "http",
-      "settings": {
-       "servers": [
-        {
-         "address": "57.144.124.4",
-         "port": 8080
-        }
-       ],
-       "headers": {
-        "Host": "gcpapp-457099807317.europe-west1.run.app:443",
-        "Proxy-Connection": "keep-alive",
-        "Connection": "keep-alive",
-        "User-Agent": "[FBAN/InternetOrgApp;FBAV/185.0.0.0.0;]",
-        "X-iorg-bsid": "strongteam"
-       }
-      }
-     },
-     {
-      "protocol": "freedom",
-      "tag": "direct"
-     },
-     {
-      "protocol": "blackhole",
-      "tag": "block"
-     }
-    ],
-    "routing": {
-     "domainStrategy": "IPIfNonMatch",
-     "rules": [
-      {
-       "type": "field",
-       "protocol": [
-        "dns"
-       ],
-       "outboundTag": "direct"
-      },
-      {
-       "type": "field",
-       "inboundTag": [
-        "tun-inbound",
-        "socks-inbound"
-       ],
-       "outboundTag": "VLESS_Main"
-      }
-     ]
-    },
-    "policy": {
-     "levels": {
-      "0": {
-       "handshake": 4,
-       "connIdle": 300,
-       "uplinkOnly": 2,
-       "downlinkOnly": 5,
-       "bufferSize": 10240
-      }
-     },
-     "system": {
-      "statsInboundUplink": false,
-      "statsInboundDownlink": false,
-      "statsOutboundUplink": false,
-      "statsOutboundDownlink": false
-     }
-    }
    }
   },
   {
@@ -6188,7 +6211,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -6203,14 +6226,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -6275,7 +6298,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -6290,14 +6313,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -6890,7 +6913,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -6905,14 +6928,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -6977,7 +7000,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -6992,14 +7015,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7064,7 +7087,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7079,14 +7102,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7151,7 +7174,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7166,14 +7189,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7238,7 +7261,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7253,14 +7276,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7325,7 +7348,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7340,14 +7363,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7412,7 +7435,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7427,14 +7450,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7499,7 +7522,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7514,14 +7537,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7586,7 +7609,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7601,14 +7624,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7673,7 +7696,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7688,14 +7711,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7760,7 +7783,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7775,14 +7798,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7847,7 +7870,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7862,14 +7885,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -7934,7 +7957,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -7949,14 +7972,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -8021,7 +8044,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -8036,14 +8059,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -9059,93 +9082,6 @@
    }
   },
   {
-   "id": "os886-093",
-   "name": "🇬🇹 GT | Claro Sin Saldo [GCP]",
-   "sub": "Good working",
-   "country_code": "GT",
-   "remarks": "🇬🇹 GT | Claro Sin Saldo [GCP]",
-   "xray": {
-    "remarks": "🇬🇹 GT | Claro Sin Saldo [GCP]",
-    "log": {
-     "loglevel": "warning"
-    },
-    "dns": {
-     "servers": [
-      "https://1.1.1.1/dns-query",
-      "https://dns.google/dns-query"
-     ]
-    },
-    "inbounds": [
-     {
-      "listen": "0.0.0.0",
-      "port": 1080,
-      "protocol": "dokodemo-door",
-      "settings": {
-       "network": "tcp,udp",
-       "followRedirect": true
-      },
-      "tag": "tun-inbound"
-     },
-     {
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-       "auth": "noauth",
-       "udp": true
-      },
-      "tag": "socks-inbound"
-     }
-    ],
-    "outbounds": [
-     {
-      "tag": "VLESS_Main",
-      "protocol": "vless",
-      "settings": {
-       "vnext": [
-        {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
-         "port": 443,
-         "users": [
-          {
-           "id": "d6823c61-c41f-43b9-aed1-73a50128b0d4",
-           "encryption": "none"
-          }
-         ]
-        }
-       ]
-      },
-      "streamSettings": {
-       "network": "ws",
-       "security": "tls",
-       "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
-        "allowInsecure": false,
-        "fingerprint": "chrome"
-       },
-       "wsSettings": {
-        "path": "/hsvzn17j",
-        "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
-        }
-       }
-      },
-      "mux": {
-       "enabled": false
-      }
-     },
-     {
-      "tag": "direct",
-      "protocol": "freedom"
-     },
-     {
-      "tag": "block",
-      "protocol": "blackhole"
-     }
-    ]
-   }
-  },
-  {
    "id": "os886-094",
    "name": "🇺🇬 UG | Airtel FR 3GB - GCP",
    "sub": "Good working",
@@ -9191,7 +9127,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -9206,14 +9142,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -9278,7 +9214,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -9293,14 +9229,101 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
+        }
+       }
+      },
+      "mux": {
+       "enabled": false
+      }
+     },
+     {
+      "tag": "direct",
+      "protocol": "freedom"
+     },
+     {
+      "tag": "block",
+      "protocol": "blackhole"
+     }
+    ]
+   }
+  },
+  {
+   "id": "os886-093",
+   "name": "🇬🇹 GT | Claro Sin Saldo [GCP]",
+   "sub": "Good working",
+   "country_code": "GT",
+   "remarks": "🇬🇹 GT | Claro Sin Saldo [GCP]",
+   "xray": {
+    "remarks": "🇬🇹 GT | Claro Sin Saldo [GCP]",
+    "log": {
+     "loglevel": "warning"
+    },
+    "dns": {
+     "servers": [
+      "https://1.1.1.1/dns-query",
+      "https://dns.google/dns-query"
+     ]
+    },
+    "inbounds": [
+     {
+      "listen": "0.0.0.0",
+      "port": 1080,
+      "protocol": "dokodemo-door",
+      "settings": {
+       "network": "tcp,udp",
+       "followRedirect": true
+      },
+      "tag": "tun-inbound"
+     },
+     {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+       "auth": "noauth",
+       "udp": true
+      },
+      "tag": "socks-inbound"
+     }
+    ],
+    "outbounds": [
+     {
+      "tag": "VLESS_Main",
+      "protocol": "vless",
+      "settings": {
+       "vnext": [
+        {
+         "address": "gcpapp-277051097001.europe-west1.run.app",
+         "port": 443,
+         "users": [
+          {
+           "id": "d6823c61-c41f-43b9-aed1-73a50128b0d4",
+           "encryption": "none"
+          }
+         ]
+        }
+       ]
+      },
+      "streamSettings": {
+       "network": "ws",
+       "security": "tls",
+       "tlsSettings": {
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
+        "allowInsecure": false,
+        "fingerprint": "chrome"
+       },
+       "wsSettings": {
+        "path": "/hsvzn17j",
+        "headers": {
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -9365,7 +9388,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -9380,14 +9403,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -9452,7 +9475,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -9467,14 +9490,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -9539,7 +9562,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -9554,14 +9577,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -9713,7 +9736,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -9728,14 +9751,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -10322,7 +10345,7 @@
       "settings": {
        "vnext": [
         {
-         "address": "gcpapp-457099807317.europe-west1.run.app",
+         "address": "gcpapp-277051097001.europe-west1.run.app",
          "port": 443,
          "users": [
           {
@@ -10337,14 +10360,14 @@
        "network": "ws",
        "security": "tls",
        "tlsSettings": {
-        "serverName": "gcpapp-457099807317.europe-west1.run.app",
+        "serverName": "gcpapp-277051097001.europe-west1.run.app",
         "allowInsecure": false,
         "fingerprint": "chrome"
        },
        "wsSettings": {
         "path": "/hsvzn17j",
         "headers": {
-         "Host": "gcpapp-457099807317.europe-west1.run.app"
+         "Host": "gcpapp-277051097001.europe-west1.run.app"
         }
        }
       },
@@ -11067,6 +11090,93 @@
    "remarks": "ZA 🇿🇦 | MTN FR 500MB New",
    "xray": {
     "remarks": "ZA 🇿🇦 | MTN FR 500MB New",
+    "log": {
+     "loglevel": "warning"
+    },
+    "dns": {
+     "servers": [
+      "https://1.1.1.1/dns-query",
+      "https://dns.google/dns-query"
+     ]
+    },
+    "inbounds": [
+     {
+      "listen": "0.0.0.0",
+      "port": 1080,
+      "protocol": "dokodemo-door",
+      "settings": {
+       "network": "tcp,udp",
+       "followRedirect": true
+      },
+      "tag": "tun-inbound"
+     },
+     {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+       "auth": "noauth",
+       "udp": true
+      },
+      "tag": "socks-inbound"
+     }
+    ],
+    "outbounds": [
+     {
+      "tag": "VLESS_Main",
+      "protocol": "vless",
+      "settings": {
+       "vnext": [
+        {
+         "address": "sg.strongteam.co",
+         "port": 443,
+         "users": [
+          {
+           "id": "1aa10d40-1829-4a4b-ba90-bf53997d9938",
+           "encryption": "none"
+          }
+         ]
+        }
+       ]
+      },
+      "streamSettings": {
+       "network": "ws",
+       "security": "tls",
+       "tlsSettings": {
+        "serverName": "sg.strongteam.co",
+        "allowInsecure": false,
+        "fingerprint": "chrome"
+       },
+       "wsSettings": {
+        "path": "/hsvzn17j",
+        "headers": {
+         "Host": "sg.strongteam.co"
+        }
+       }
+      },
+      "mux": {
+       "enabled": false
+      }
+     },
+     {
+      "tag": "direct",
+      "protocol": "freedom"
+     },
+     {
+      "tag": "block",
+      "protocol": "blackhole"
+     }
+    ]
+   }
+  },
+  {
+   "id": "os895-118",
+   "name": "🇶🇦 QA | WiFi Data Premium",
+   "sub": "📞 IMO & WhatsApp Call — Unlock 🔓",
+   "country_code": "QA",
+   "remarks": "🇶🇦 QA | WiFi Data Premium",
+   "xray": {
+    "remarks": "🇶🇦 QA | WiFi Data Premium",
     "log": {
      "loglevel": "warning"
     },
